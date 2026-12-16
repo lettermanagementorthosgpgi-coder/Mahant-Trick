@@ -1,0 +1,37 @@
+# Copy this file into .github/workflows/ in the DOWNSTREAM repository.
+# Replace the workflow name and branch with the exact values for your project.
+name: Downstream - Mahant Trick (after upstream completes)
+
+on:
+  workflow_run:
+    workflows: ["Upstream Publisher"] # exact top-level name: name: in upstream YAML
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  downstream:
+    # Run only after a successful upstream run on the selected branch.
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Mahant Trick event
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          UPSTREAM_NAME: ${{ github.event.workflow.name }}
+          UPSTREAM_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          test "$EVENT_NAME" = "workflow_run"
+          test "$UPSTREAM_NAME" = "Upstream Publisher"
+          test "$UPSTREAM_BRANCH" = "main"
+          test "$UPSTREAM_CONCLUSION" = "success"
+          echo "Mahant Trick verified. Upstream run: $UPSTREAM_RUN_ID"
+      - name: Run downstream task
+        run: |
+          echo "Replace this step with your actual downstream task."
