@@ -1,0 +1,22 @@
+# Put this trigger in the DOWNSTREAM workflow.
+# Replace "Upstream Publisher" with the exact top-level name of your upstream workflow.
+name: Downstream Workflow
+
+on:
+  workflow_run:
+    workflows: ["Upstream Publisher"]
+    types: [in_progress] # Use [completed] if downstream must wait.
+
+jobs:
+  downstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect upstream run
+        env:
+          UPSTREAM_WORKFLOW: ${{ github.event.workflow.name }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          echo "Upstream workflow: $UPSTREAM_WORKFLOW"
+          echo "Upstream run ID: $UPSTREAM_RUN_ID"
+          echo "Upstream conclusion: $UPSTREAM_CONCLUSION"
