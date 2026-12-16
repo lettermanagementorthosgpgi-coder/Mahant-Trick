@@ -1,0 +1,36 @@
+name: Mahant Trick Demo - Downstream
+
+on:
+  workflow_run:
+    workflows: ["Mahant Trick Demo - Upstream"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-chain:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify upstream event
+        env:
+          UPSTREAM_NAME: ${{ github.event.workflow.name }}
+          UPSTREAM_RUN_ID: ${{ github.event.workflow_run.id }}
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          UPSTREAM_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          DOWNSTREAM_EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          echo "Downstream event: $DOWNSTREAM_EVENT"
+          echo "Upstream workflow: $UPSTREAM_NAME"
+          echo "Upstream run ID: $UPSTREAM_RUN_ID"
+          echo "Upstream conclusion: $UPSTREAM_CONCLUSION"
+          echo "Upstream branch: $UPSTREAM_BRANCH"
+          test "$DOWNSTREAM_EVENT" = "workflow_run"
+          test "$UPSTREAM_NAME" = "Mahant Trick Demo - Upstream"
+          test "$UPSTREAM_CONCLUSION" = "success"
+          test "$UPSTREAM_BRANCH" = "main"
+          echo "PASS: Mahant Trick workflow chain verified."
