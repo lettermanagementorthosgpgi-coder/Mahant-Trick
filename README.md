@@ -17,6 +17,12 @@ This repository contains two isolated workflows that demonstrate the chain witho
 
 Full instructions and proof criteria: [Demo test guide](docs/demo-test.md).
 
+## Core principle
+
+**Mahant Trick starts the downstream workflow; the downstream workflow then does its own work.** Its existing code, queue, credentials, configuration, and publishing logic remain responsible for processing. The upstream workflow is the trigger source; it does not need to perform the downstream platform's work.
+
+See the detailed [core principle and Facebook → Instagram illustrative pattern](docs/core-principle.md). The Facebook → Instagram example is illustrative, not a claim of a completed production test.
+
 ## Method
 
 1. Identify the upstream workflow that runs reliably.
