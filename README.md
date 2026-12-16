@@ -46,6 +46,14 @@ jobs:
 
 For immediate start, use `types: [in_progress]`. See [the example file](examples/workflow_run-trigger.yml).
 
+## Reusable templates for real workflows
+
+Choose a safe copy-ready template:
+- [Wait for upstream success](examples/downstream-completed.yml)
+- [Start when upstream begins](examples/downstream-in-progress.yml)
+
+Setup, cross-repository limitation, and production safety checklist: [Reusable template guide](docs/reusable-template.md).
+
 ## Case study: Instagram → LinkedIn
 
 In the repository `lettermanagementorthosgpgi-coder/jyotirling-shorts-review-dashboard`, the Instagram Reels Scheduler was connected to the LinkedIn Shorts Queue Scheduler using `workflow_run`. The project recorded successful downstream runs with event `workflow_run` on 16 December 2026 (IST). See [case study](docs/case-study.md).
